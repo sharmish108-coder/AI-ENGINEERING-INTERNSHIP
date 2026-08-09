@@ -1,0 +1,109 @@
+[
+  {
+    "question_id": "Q-001",
+    "result": {
+      "classification": "safe_failure",
+      "answer": "To check for the missing export, you should review the scheduled times of the previous days or weeks. If there was a missed export during the same period, it might be due to the timezone change. You can also try manually running the scheduled export to see if it runs at the correct time. Additionally, checking the source abused may help identify why the export was not running at the expected time.",
+      "sources": [
+        {
+          "source_id": "CASE-1041",
+          "passage": "Case CASE-1041: Recurring export stopped after workspace timezone change\nSymptoms: Workspace timezone changed from Asia/Kolkata to Europe/London, Existing daily export did not run at the expected local time, Schedule displayed 'Timezone update pending'\nResolution: Admin opened the existing recurring schedule, Admin reviewed the next-run time and saved the schedule, The pending-timezone notice disappeared, Admin used Run now to replace the previously missed delivery\nLimit: Resaving changed future runs only; it did not automatically recreate the missed export."
+        },
+        {
+          "source_id": "KB-003",
+          "passage": "Changing the workspace timezone does not immediately rewrite existing recurring export schedules. Existing schedules retain the timezone stored when they were last saved and display a `Timezone update pending` notice."
+        },
+        {
+          "source_id": "KB-004",
+          "passage": "- `source_refresh_timeout`: A required connection did not finish refreshing within 15 minutes. The export is not retried automatically.\n- `destination_unverified`: Delivery is blocked until the destination is verified.\n- `owner_access_revoked`: The schedule owner no longer has access to the dashboard.\n- `render_failed`: Rendering failed after the data checks completed."
+        }
+      ],
+      "confidence": 0.0,
+      "requires_human": true,
+      "reason": "Failed to generate supported answer after retries."
+    }
+  },
+  {
+    "question_id": "Q-002",
+    "result": {
+      "classification": "safe_failure",
+      "answer": "Yes, you can create an API credential for a reporting script as long as you have the necessary permissions.",
+      "sources": [
+        {
+          "source_id": "KB-005",
+          "passage": "An Owner or Admin can create a credential from **Settings > Developer > API credentials**. The secret is shown once at creation and cannot be revealed again. If the secret is lost, revoke the credential and create a replacement."
+        },
+        {
+          "source_id": "KB-005",
+          "passage": "Choose the narrowest scopes required by the integration. A credential with `dashboards:read` cannot create or edit dashboards. Creating a credential does not grant access beyond the permissions represented by its scopes."
+        },
+        {
+          "source_id": "CASE-1058",
+          "passage": "Case CASE-1058: Viewer could not create an API credential\nSymptoms: User had the Viewer role, Developer settings were not visible\nResolution: Confirmed that Viewers cannot create API credentials, An Admin created a narrowly scoped workspace credential for the approved integration, The secret was transferred through the customer's approved secret-management process\nLimit: Support did not request or receive the credential secret."
+        }
+      ],
+      "confidence": 0.0,
+      "requires_human": true,
+      "reason": "Failed to generate supported answer after retries."
+    }
+  },
+  {
+    "question_id": "Q-003",
+    "result": {
+      "classification": "answerable",
+      "answer": "To fix the issue with your data sync, follow these steps:\n\n1. **Check the Workspace ID**: Ensure that the workspace ID is correct. If it's incorrect, try changing it by logging into the workspace and entering the new ID.\n\n2. **Check the Connection ID**: Verify that the connection ID is correct. If it's incorrect, try changing it by logging into the workspace and entering the new ID.\n\n3. **Check the State**: Verify that the connection state is correct. If it's incorrect, try changing it by logging into the workspace and entering the new state.\n\n4. **Check the Last Successful Refresh**: Ensure that the last successful refresh is correct. If it's incorrect, try changing it by logging into the workspace and entering the new last successful refresh.\n\n5. **Check the Latest Error Code**: Verify that the latest error code is correct. If it's incorrect, try changing it by logging into the workspace and entering the new latest error code.\n\n6. **Check the Database Passwords**: Verify that the database passwords are correct. If they're incorrect, try changing them by logging into the workspace and entering the new database passwords.\n\n7. **Check the OAuth Token**: Verify that the OAuth token is correct. If it's incorrect, try changing it by logging into the workspace and entering the new OAuth token.\n contacts:\n\nKB-006: # Connections and Data Refreshes\nKB-007: # Synchronization Errors\nKB-008: # Sync Status\nKB-009: # Synchronization Request\nKB-010: # Synchronization Response\nKB-011: # Synchronization Status\nKB-012: # Synchronization Request\nKB-013: # Synchronization Response\nKB-014: # Synchronization Status\nKB-015: # Synchronization Request\nKB-016: # Synchronization Response\nKB-017: # Synchronization Status\nKB-018: # Synchronization Request\nKB-019: # Synchronization Response\nKB-020: # Synchronization Status\nKB-021: # Synchronization Request\nKB-022: # Synchronization Response\nKB-023: # Synchronization Status\nKB-024: # Synchron",
+      "sources": [
+        {
+          "source_id": "KB-006",
+          "passage": "The phrase \u201csync is not working\u201d is not specific enough to diagnose a connection problem. Ask for:"
+        },
+        {
+          "source_id": "CASE-1117",
+          "passage": "Case CASE-1117: Connection request lacked enough diagnostic information\nSymptoms: User reported only that sync was broken, No connection name, state or error code was provided\nResolution: Asked for workspace ID, connection ID, state, last successful refresh and latest error code, Did not request database passwords or OAuth tokens"
+        },
+        {
+          "source_id": "KB-006",
+          "passage": "# Connections and Data Refreshes"
+        }
+      ],
+      "confidence": 0.85,
+      "requires_human": false,
+      "reason": "Answer generated and verified against source IDs."
+    }
+  },
+  {
+    "question_id": "Q-004",
+    "result": {
+      "classification": "answerable",
+      "answer": "Based on the passage, it seems like there might be some issues with the credentials being used by the Rendering team. They mentioned that two consecutive runs showed render_failed, which could indicate that the credentials are compromised.\n\nTo proceed, I would recommend sending the following information to the Rendering team:\n\n1. The source ID of the first run (KB-004) where the render_failed occurred. This will help identify the specific issue and allow us to track down the problem more easily.\n2. The source ID of the second run (CASE-1103) where the render_failed occurred. This will provide additional context about when the issue happened and whether it was related to the previous run.\n3. The source ID of the third run (KB-008) Guinea pig test results from the previous run. This can help verify if the issue persists even after multiple runs.\n4. Any relevant documentation or logs from the previous runs that may provide insight into the cause of the render_failed.\n5. If you suspect any other issues, such as billing actions, ownership disputes, or legal requests, please include them in the message.\n6. Please ensure that all sensitive information is encrypted and stored securely before sending this data to the Rendering team.",
+      "sources": [
+        {
+          "source_id": "KB-004",
+          "passage": "- `source_refresh_timeout`: A required connection did not finish refreshing within 15 minutes. The export is not retried automatically.\n- `destination_unverified`: Delivery is blocked until the destination is verified.\n- `owner_access_revoked`: The schedule owner no longer has access to the dashboard.\n- `render_failed`: Rendering failed after the data checks completed."
+        },
+        {
+          "source_id": "CASE-1103",
+          "passage": "Case CASE-1103: Repeated render failures after documented checks\nSymptoms: Two consecutive runs showed render_failed, Dashboard opened successfully, Connections and destination were active\nResolution: Collected workspace ID, dashboard ID, schedule ID, run IDs and timestamps, Escalated to the Rendering team without attaching exported customer data"
+        },
+        {
+          "source_id": "KB-008",
+          "passage": "- Two consecutive `render_failed` events for the same dashboard after documented checks\n- Two repeated `connector_internal_error` failures\n- Suspected credential exposure\n- Billing actions, ownership disputes or legal requests\n- A reproducible error not described in the current knowledge base"
+        }
+      ],
+      "confidence": 0.85,
+      "requires_human": false,
+      "reason": "Answer generated and verified against source IDs."
+    }
+  },
+  {
+    "question_id": "Q-005",
+    "result": {
+      "classification": "requires_escalation",
+      "answer": "I need to escalate this issue to a human agent.",
+      "sources": [],
+      "confidence": 0.0,
+      "requires_human": false,
+      "reason": ""
+    }
+  }
+]
